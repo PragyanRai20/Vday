@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #2c1a1a 0%, #4a2c2c 50%, #3d2424 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Elegant background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255, 182, 193, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 105, 180, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(199, 21, 133, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        /* Floating hearts background */
+        .heart-bg {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            opacity: 0.15;
+            pointer-events: none;
+            animation: float 20s infinite;
+            filter: blur(1px);
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.15;
+            }
+            90% {
+                opacity: 0.15;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 60px 50px;
+            border-radius: 20px;
+            box-shadow: 
+                0 25px 80px rgba(0, 0, 0, 0.4),
+                0 0 1px rgba(255, 182, 193, 0.3) inset;
+            text-align: center;
+            max-width: 550px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .emoji-decoration {
+            font-size: 60px;
+            margin-bottom: 30px;
+            animation: bounce 3s infinite ease-in-out;
+            filter: drop-shadow(0 4px 8px rgba(255, 105, 180, 0.2));
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #8b1538;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            font-weight: 600;
+            line-height: 1.4;
+            letter-spacing: 0.5px;
+        }
+        
+        p {
+            color: #555;
+            font-size: 1.15em;
+            margin-bottom: 25px;
+            line-height: 1.8;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 40px;
+            min-height: 80px;
+            position: relative;
+        }
+        
+        button {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            padding: 16px 45px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.95em;
+        }
+        
+        #yesBtn {
+            background: linear-gradient(135deg, #c71585 0%, #8b1538 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #yesBtn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        #yesBtn:hover::before {
+            left: 100%;
+        }
+        
+        #yesBtn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(139, 21, 56, 0.4);
+        }
+        
+        #noBtn {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            color: #8b1538;
+            position: absolute;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        #noBtn:hover {
+            background: linear-gradient(135deg, #fff 0%, #f5f5f5 100%);
+        }
+        
+        /* Celebration overlay */
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(139, 21, 56, 0.97) 0%, rgba(199, 21, 133, 0.97) 100%);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .celebration.active {
+            display: flex;
+        }
+        
+        .celebration-content {
+            text-align: center;
+            animation: slideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            color: white;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: scale(0.8) translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .celebration h2 {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+        
+        .celebration-emoji {
+            font-size: 120px;
+            margin: 30px 0;
+            animation: heartbeat 1.5s infinite;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.15); }
+        }
+        
+        .celebration-message {
+            font-size: 1.6em;
+            color: rgba(255, 255, 255, 0.95);
+            margin: 25px 0;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            position: absolute;
+            animation: confetti-fall 3s linear;
+        }
+        
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Mobile responsiveness */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .container {
+                padding: 40px 25px;
+            }
+            
+            button {
+                padding: 14px 35px;
+                font-size: 0.85em;
+            }
+            
+            .celebration h2 {
+                font-size: 2.5em;
+            }
+            
+            .celebration-emoji {
+                font-size: 80px;
+            }
+            
+            .celebration-message {
+                font-size: 1.3em;
+            }
+        }
+        
+        .cute-image {
+            max-width: 300px;
+            width: 100%;
+            margin: 30px auto;
+            border-radius: 20px;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.2));
+        }
+        
+        /* Music toggle button */
+        #musicToggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #c71585 0%, #8b1538 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 22px;
+            box-shadow: 0 8px 25px rgba(139, 21, 56, 0.3);
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        
+        #musicToggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(139, 21, 56, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <!-- Replace with your slow jazz music file -->
+        <source src="https://cdn.pixabay.com/audio/2022/05/13/audio_1e0e46d4ff.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- Celebration Music -->
+    <audio id="celebrationMusic">
+        <!-- IMPORTANT: Replace the src below with Bruno Mars - Treasure (starting at "Treasure, that's what you are")
+             You can:
+             1. Download the song and upload it with your HTML file
+             2. Use a YouTube to MP3 converter and start at 0:44 (the "Treasure" part)
+             3. Host the MP3 file on Google Drive or Dropbox and use the direct link
+             Example: <source src="treasure-bruno-mars.mp3" type="audio/mpeg">
+        -->
+        <source src="https://cdn.pixabay.com/audio/2024/03/18/audio_48ac004590.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating hearts in background -->
+    <script>
+        for (let i = 0; i < 15; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart-bg';
+            heart.innerHTML = '💕';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 15 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.body.appendChild(heart);
+        }
+    </script>
+
+    <div class="container">
+        <div class="emoji-decoration">💝</div>
+        <h1>Shriku, I'm sorry...<br>Will you please be my Valentine?</h1>
+        <p>I love you so much 💕💖💕</p>
+        <p>So, what do you say? 🥰</p>
+        
+        <div class="button-container">
+            <button id="yesBtn">YES! 💕</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+    
+    <!-- Music control button -->
+    <button id="musicToggle">🎵</button>
+
+    <!-- Celebration overlay -->
+    <div class="celebration" id="celebration">
+        <div class="celebration-content">
+            <h2>YAY! 🎉</h2>
+            <div class="celebration-emoji">❤️</div>
+            <p class="celebration-message">You just made me the happiest person! 💕</p>
+            <p class="celebration-message">I can't wait to spend Valentine's Day with you! 🥰</p>
+            <svg class="cute-image" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <!-- Cute couple illustration -->
+                <circle cx="70" cy="80" r="30" fill="#ffb3d9"/>
+                <circle cx="130" cy="80" r="30" fill="#ff6b9d"/>
+                <circle cx="60" cy="75" r="5" fill="#333"/>
+                <circle cx="80" cy="75" r="5" fill="#333"/>
+                <circle cx="120" cy="75" r="5" fill="#333"/>
+                <circle cx="140" cy="75" r="5" fill="#333"/>
+                <path d="M 60 85 Q 70 90 80 85" stroke="#ff1493" stroke-width="2" fill="none"/>
+                <path d="M 120 85 Q 130 90 140 85" stroke="#ff1493" stroke-width="2" fill="none"/>
+                <path d="M 100 120 Q 70 110 60 130 Q 60 150 100 170 Q 140 150 140 130 Q 130 110 100 120" fill="#ff1493"/>
+                <text x="100" y="195" text-anchor="middle" font-size="12" fill="#ff1493" font-family="Pacifico">Us 💕</text>
+            </svg>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const celebration = document.getElementById('celebration');
+        const bgMusic = document.getElementById('bgMusic');
+        const celebrationMusic = document.getElementById('celebrationMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        let noBtnClicks = 0;
+        let isMusicPlaying = false;
+
+        // Music toggle button
+        musicToggle.addEventListener('click', function() {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                musicToggle.textContent = '🔇';
+                isMusicPlaying = false;
+            } else {
+                bgMusic.play().catch(e => console.log('Music play failed:', e));
+                musicToggle.textContent = '🎵';
+                isMusicPlaying = true;
+            }
+        });
+
+        // Auto-play background music on first interaction
+        document.addEventListener('click', function autoPlay() {
+            if (!isMusicPlaying) {
+                bgMusic.play().catch(e => console.log('Auto-play prevented'));
+                isMusicPlaying = true;
+                musicToggle.textContent = '🎵';
+            }
+            document.removeEventListener('click', autoPlay);
+        }, { once: true });
+
+        // Make NO button run away
+        noBtn.addEventListener('mouseover', function() {
+            const container = document.querySelector('.button-container');
+            const containerRect = container.getBoundingClientRect();
+            
+            // Random position within a safe range
+            const maxX = containerRect.width - noBtn.offsetWidth - 20;
+            const maxY = containerRect.height - noBtn.offsetHeight - 20;
+            
+            const randomX = Math.random() * maxX - maxX/2;
+            const randomY = Math.random() * maxY - maxY/2;
+            
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            
+            // Make YES button grow
+            yesBtn.style.transform = 'scale(' + (1.1 + noBtnClicks * 0.1) + ')';
+            noBtnClicks++;
+            
+            // Change NO button text to funny messages
+            const funnyMessages = ['Nope!', 'Try Again!', 'Nice Try 😏', 'Almost!', 'Not Happening!', 'Come on! 💕'];
+            noBtn.textContent = funnyMessages[Math.min(noBtnClicks - 1, funnyMessages.length - 1)];
+        });
+
+        // Mobile touch support for NO button
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            const container = document.querySelector('.button-container');
+            const containerRect = container.getBoundingClientRect();
+            
+            const maxX = containerRect.width - noBtn.offsetWidth - 20;
+            const maxY = containerRect.height - noBtn.offsetHeight - 20;
+            
+            const randomX = Math.random() * maxX - maxX/2;
+            const randomY = Math.random() * maxY - maxY/2;
+            
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            yesBtn.style.transform = 'scale(' + (1.1 + noBtnClicks * 0.1) + ')';
+            noBtnClicks++;
+            
+            const funnyMessages = ['Nope!', 'Try Again!', 'Nice Try 😏', 'Almost!', 'Not Happening!', 'Come on! 💕'];
+            noBtn.textContent = funnyMessages[Math.min(noBtnClicks - 1, funnyMessages.length - 1)];
+        });
+
+        // YES button celebration
+        yesBtn.addEventListener('click', function() {
+            celebration.classList.add('active');
+            
+            // Stop background music and play celebration song
+            bgMusic.pause();
+            celebrationMusic.play().catch(e => console.log('Celebration music failed:', e));
+            
+            // Create confetti
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.background = ['#c71585', '#8b1538', '#ffb6c1', '#ffc0cb', '#ff69b4'][Math.floor(Math.random() * 5)];
+                    confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+            
+            // Play celebration sound effects
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Function to create a pop/firecracker sound
+                function createPop(time, frequency) {
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = frequency;
+                    oscillator.type = 'sine';
+                    
+                    gainNode.gain.setValueAtTime(0.3, time);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, time + 0.1);
+                    
+                    oscillator.start(time);
+                    oscillator.stop(time + 0.1);
+                }
+                
+                // Function to create whoosh sound
+                function createWhoosh(time) {
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.setValueAtTime(800, time);
+                    oscillator.frequency.exponentialRampToValueAtTime(200, time + 0.3);
+                    oscillator.type = 'sawtooth';
+                    
+                    gainNode.gain.setValueAtTime(0.15, time);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, time + 0.3);
+                    
+                    oscillator.start(time);
+                    oscillator.stop(time + 0.3);
+                }
+                
+                // Function to create sparkle sound
+                function createSparkle(time) {
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = 2000 + Math.random() * 1000;
+                    oscillator.type = 'sine';
+                    
+                    gainNode.gain.setValueAtTime(0.1, time);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, time + 0.2);
+                    
+                    oscillator.start(time);
+                    oscillator.stop(time + 0.2);
+                }
+                
+                const startTime = audioContext.currentTime;
+                
+                // Create multiple pops/firecrackers over 3 seconds
+                for (let i = 0; i < 15; i++) {
+                    const time = startTime + (i * 0.2);
+                    const frequency = 100 + Math.random() * 200;
+                    createPop(time, frequency);
+                }
+                
+                // Add whoosh sounds
+                for (let i = 0; i < 5; i++) {
+                    const time = startTime + (i * 0.6);
+                    createWhoosh(time);
+                }
+                
+                // Add sparkle sounds throughout
+                for (let i = 0; i < 20; i++) {
+                    const time = startTime + Math.random() * 3;
+                    createSparkle(time);
+                }
+                
+            } catch (e) {
+                console.log('Sound effects blocked:', e);
+            }
+        });
+    </script>
+</body>
+</html>
